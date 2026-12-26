@@ -139,16 +139,16 @@ body{
 
       <div class="badges">
         <span class="chip green"><i class="fa-brands fa-android"></i> Android APK</span>
-        <span class="chip gold" id="apkVerBadge"><i class="fa-solid fa-tag"></i> v1.1.5 (Code 110)</span>
-        <span class="chip" id="apkSizeBadge"><i class="fa-solid fa-hard-drive"></i> 1.40 MB</span>
+        <span class="chip gold" id="apkVerBadge"><i class="fa-solid fa-tag"></i> v1.1.6 (Code 111)</span>
+        <span class="chip" id="apkSizeBadge"><i class="fa-solid fa-hard-drive"></i> 1.31 MB</span>
       </div>
 
       <p class="sub" id="apkTitle">Official Free Fire MAX custom-room tournament app. Join Solo, Duo, Squad &amp; Clash Squad matches, track live slots, and win real cash prizes.</p>
 
       <div class="notes hidden" id="apkNotesBox"><b>What's New:</b><span id="apkNotesText"></span></div>
 
-      <a class="btn btn-primary" id="dlApkBtn" href="./DMS%20TOURNAMENT.apk" download="DMS-TOURNAMENT-v1.1.5.apk">
-        <i class="fa-solid fa-download"></i> <span id="dlBtnText">Download APK (v1.1.5)</span>
+      <a class="btn btn-primary" id="dlApkBtn" href="./DMS%20TOURNAMENT.apk" download="DMS-TOURNAMENT-v1.1.6.apk">
+        <i class="fa-solid fa-download"></i> <span id="dlBtnText">Download APK (v1.1.6)</span>
       </a>
     </section>
 
@@ -177,23 +177,23 @@ body{
     <section class="card">
       <h2><i class="fa-solid fa-mobile-screen-button" style="color:var(--gold)"></i> How to Install APK</h2>
       <div class="steps">
-        <div class="step"><b class="n">1</b><span>Tap <b id="stepDlLabel">Download APK (v1.1.5)</b> above to save the installer.</span></div>
+        <div class="step"><b class="n">1</b><span>Tap <b id="stepDlLabel">Download APK (v1.1.6)</b> above to save the installer.</span></div>
         <div class="step"><b class="n">2</b><span>Open the downloaded file and allow <b>Install from Unknown Sources</b> if prompted.</span></div>
         <div class="step"><b class="n">3</b><span>Tap <b>Install</b>, open DMS TOURNAMENT, and sign in to join matches.</span></div>
       </div>
     </section>
 
     <footer class="footer">
-      <div id="footerVer">Version v1.1.5 · Code 110 · Android 7.0+</div>
+      <div id="footerVer">Version v1.1.6 · Code 111 · Android 7.0+</div>
       <div>© 2026 DMS TOURNAMENT. All rights reserved.</div>
     </footer>
   </main>
 
 <script>
 const DEFAULT_APK_URL = "./DMS%20TOURNAMENT.apk";
-const DEFAULT_VER = "1.1.5";
-const DEFAULT_CODE = "110";
-const DEFAULT_SIZE = "1.40 MB";
+const DEFAULT_VER = "1.1.6";
+const DEFAULT_CODE = "111";
+const DEFAULT_SIZE = "1.31 MB";
 
 const THEMES = {
   "cyber-cyan": { primary:"linear-gradient(90deg,#1E6BFF,#00B7FF)", blue:"#2F7BFF", cyan:"#00B7FF", bg:"#060A18", card:"#0C1430", card2:"#111B3D" },
@@ -323,7 +323,7 @@ try {
   firebase.database().ref("config/app").on("value", s => {
     const val = s.val() || {};
     if(val.theme || val.userTheme) applyTheme(val.theme || val.userTheme, val.customTheme || val.themeColors || val.customColors);
-    if(val.appUpdate && val.appUpdate.enabled !== false) updateUI(val.appUpdate);
+    if(val.appUpdate && val.appUpdate.enabled !== false && (parseInt(val.appUpdate.versionCode, 10) || 0) >= parseInt(DEFAULT_CODE, 10)) updateUI(val.appUpdate);
   });
 } catch(_) {}
 </script>
