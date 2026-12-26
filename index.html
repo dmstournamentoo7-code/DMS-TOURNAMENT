@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<title>Download DMS TOURNAMENT – Official Android App</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060A18">
+<meta name="author" content="DMS TOURNAMENT">
+<meta name="copyright" content="Copyright © 2026 DMS TOURNAMENT. All rights reserved.">
+<meta name="description" content="Download the official DMS TOURNAMENT Android APK — Compete in Free Fire MAX Solo, Duo, Squad & Clash Squad tournaments and win real cash prizes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@700;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060A18'/%3E%3Cpath d='M12 46 L8 20 L22 30 L32 14 L42 30 L56 20 L52 46 Z' fill='%23FFC83D'/%3E%3C/svg%3E">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<style>
+:root{
+  --bg:#060A18;
+  --card:#0C1430;
+  --card-2:#111B3D;
+  --border:rgba(56,130,255,.35);
+  --border-soft:rgba(56,130,255,.16);
+  --glow:0 0 24px rgba(30,110,255,.28);
+  --bg-glow:rgba(30,107,255,.22);
+  --primary:linear-gradient(90deg,#1E6BFF,#00B7FF);
+  --blue:#2F7BFF;
+  --cyan:#00B7FF;
+  --success:#22C55E;
+  --gold:#FFC83D;
+  --text:#FFFFFF;
+  --muted:#8A97B8;
+  --f-logo:'Orbitron',sans-serif;
+  --f-head:'Rajdhani',sans-serif;
+  --f-body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 20% 10%,var(--bg-glow),transparent 45%),
+    radial-gradient(ellipse at 85% 20%,var(--bg-glow),transparent 45%),
+    var(--bg);
+  color:var(--text);
+  font:400 15px/1.5 var(--f-body);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:28px 16px 36px;
+}
+.wrap{width:100%;max-width:520px;display:flex;flex-direction:column;gap:16px}
+.hero{
+  background:linear-gradient(180deg,var(--card-2),var(--card));
+  border:1.5px solid var(--border);
+  border-radius:22px;
+  padding:26px 20px 22px;
+  text-align:center;
+  box-shadow:var(--glow);
+  position:relative;
+  overflow:hidden;
+}
+.logo{display:flex;flex-direction:column;align-items:center;line-height:1;margin-bottom:12px}
+.logo svg{width:48px;height:32px;filter:drop-shadow(0 0 10px rgba(255,200,61,.55))}
+.logo .l1{font-family:var(--f-logo);font-weight:900;font-size:38px;letter-spacing:2px;color:#fff;text-shadow:0 0 24px rgba(47,123,255,.4)}
+.logo .l2{font-family:var(--f-head);font-weight:800;font-size:15px;letter-spacing:6px;color:var(--gold);margin-top:3px}
+.logo .l3{font-family:var(--f-head);font-size:11px;letter-spacing:3px;color:var(--gold);margin-top:6px}
+.badges{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.chip{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:600;
+  background:rgba(47,123,255,.15);border:1px solid var(--border);color:#cfe0ff;
+}
+.chip.gold{background:rgba(255,200,61,.14);border-color:rgba(255,200,61,.4);color:var(--gold)}
+.chip.green{background:rgba(34,197,94,.15);border-color:rgba(34,197,94,.4);color:#86efac}
+.sub{color:#c3cde6;font-size:13.5px;max-width:400px;margin:0 auto 16px}
+.notes{
+  text-align:left;background:rgba(6,10,24,.45);border:1px solid var(--border-soft);
+  border-radius:12px;padding:11px 13px;margin:0 auto 16px;font-size:12.5px;
+  color:#d6e0f5;white-space:pre-wrap;line-height:1.5;max-height:170px;overflow-y:auto;
+}
+.notes b{display:block;color:#fff;margin-bottom:4px;font-size:12.5px}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  width:100%;height:48px;border-radius:14px;font-weight:700;font-size:15px;
+  text-decoration:none;transition:transform .12s ease,filter .2s;
+}
+.btn:active{transform:scale(.98)}
+.btn-primary{
+  background:var(--primary);color:#fff;
+  box-shadow:var(--glow);
+}
+.btn-primary:hover{filter:brightness(1.08)}
+.card{
+  background:linear-gradient(180deg,var(--card-2),var(--card));
+  border:1px solid var(--border-soft);
+  border-radius:18px;
+  padding:16px 18px;
+}
+.card h2{font-family:var(--f-head);font-size:18px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.feat-item{
+  background:rgba(6,10,24,.35);border:1px solid var(--border-soft);border-radius:12px;
+  padding:11px;display:flex;align-items:flex-start;gap:10px;
+}
+.feat-ic{
+  width:32px;height:32px;border-radius:9px;display:grid;place-items:center;flex:none;font-size:14px;
+}
+.feat-t{font-weight:700;font-size:12.5px;color:#fff;line-height:1.25}
+.feat-d{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.35}
+.steps{display:flex;flex-direction:column;gap:9px}
+.step{display:flex;align-items:center;gap:11px;font-size:13px;color:#cfd8f0}
+.step b.n{
+  width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex:none;
+  background:rgba(0,183,255,.16);color:var(--cyan);font-size:12px;font-weight:800;
+}
+.footer{text-align:center;color:var(--muted);font-size:11.5px;margin-top:4px;line-height:1.6}
+.hidden{display:none!important}
+@media(max-width:440px){
+  .feat-grid{grid-template-columns:1fr}
+  .logo .l1{font-size:32px}
+}
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <div class="logo">
+        <svg viewBox="0 0 64 40" fill="none" aria-label="crown">
+          <path d="M6 34 L2 8 L18 20 L32 2 L46 20 L62 8 L58 34 Z" fill="url(#cg)" stroke="#FFE08A" stroke-width="1.5" stroke-linejoin="round"/>
+          <rect x="6" y="34" width="52" height="5" rx="2" fill="#E0A21B"/>
+          <circle cx="32" cy="22" r="3.2" fill="#fff" opacity=".9"/>
+          <defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE38A"/><stop offset="1" stop-color="#E6A11A"/></linearGradient></defs>
+        </svg>
+        <div class="l1">DMS</div>
+        <div class="l2">TOURNAMENT</div>
+        <div class="l3">PLAY • COMPETE • WIN</div>
+      </div>
+
+      <div class="badges">
+        <span class="chip green"><i class="fa-brands fa-android"></i> Android APK</span>
+        <span class="chip gold" id="apkVerBadge"><i class="fa-solid fa-tag"></i> v1.1.5 (Code 110)</span>
+        <span class="chip" id="apkSizeBadge"><i class="fa-solid fa-hard-drive"></i> 1.40 MB</span>
+      </div>
+
+      <p class="sub" id="apkTitle">Official Free Fire MAX custom-room tournament app. Join Solo, Duo, Squad &amp; Clash Squad matches, track live slots, and win real cash prizes.</p>
+
+      <div class="notes hidden" id="apkNotesBox"><b>What's New:</b><span id="apkNotesText"></span></div>
+
+      <a class="btn btn-primary" id="dlApkBtn" href="./DMS%20TOURNAMENT.apk" download="DMS-TOURNAMENT-v1.1.5.apk">
+        <i class="fa-solid fa-download"></i> <span id="dlBtnText">Download APK (v1.1.5)</span>
+      </a>
+    </section>
+
+    <section class="card">
+      <h2><i class="fa-solid fa-bolt" style="color:var(--cyan)"></i> Key Features</h2>
+      <div class="feat-grid">
+        <div class="feat-item">
+          <div class="feat-ic" style="background:rgba(47,123,255,.18);color:var(--cyan)"><i class="fa-solid fa-trophy"></i></div>
+          <div><div class="feat-t">Daily Tournaments</div><div class="feat-d">Solo, Duo, Squad &amp; Clash Squad rooms.</div></div>
+        </div>
+        <div class="feat-item">
+          <div class="feat-ic" style="background:rgba(34,197,94,.18);color:var(--success)"><i class="fa-solid fa-wallet"></i></div>
+          <div><div class="feat-t">UPI &amp; Redeem</div><div class="feat-d">Fast deposits, withdrawals &amp; Google Play codes.</div></div>
+        </div>
+        <div class="feat-item">
+          <div class="feat-ic" style="background:rgba(249,115,22,.18);color:#F97316"><i class="fa-solid fa-fire"></i></div>
+          <div><div class="feat-t">Daily Streak Rewards</div><div class="feat-d">Check in daily to claim streak bonuses.</div></div>
+        </div>
+        <div class="feat-item">
+          <div class="feat-ic" style="background:rgba(255,200,61,.18);color:var(--gold)"><i class="fa-solid fa-gift"></i></div>
+          <div><div class="feat-t">Refer &amp; Earn</div><div class="feat-d">Invite friends &amp; earn bonus rewards.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><i class="fa-solid fa-mobile-screen-button" style="color:var(--gold)"></i> How to Install APK</h2>
+      <div class="steps">
+        <div class="step"><b class="n">1</b><span>Tap <b id="stepDlLabel">Download APK (v1.1.5)</b> above to save the installer.</span></div>
+        <div class="step"><b class="n">2</b><span>Open the downloaded file and allow <b>Install from Unknown Sources</b> if prompted.</span></div>
+        <div class="step"><b class="n">3</b><span>Tap <b>Install</b>, open DMS TOURNAMENT, and sign in to join matches.</span></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div id="footerVer">Version v1.1.5 · Code 110 · Android 7.0+</div>
+      <div>© 2026 DMS TOURNAMENT. All rights reserved.</div>
+    </footer>
+  </main>
+
+<script>
+const DEFAULT_APK_URL = "./DMS%20TOURNAMENT.apk";
+const DEFAULT_VER = "1.1.5";
+const DEFAULT_CODE = "110";
+const DEFAULT_SIZE = "1.40 MB";
+
+const THEMES = {
+  "cyber-cyan": { primary:"linear-gradient(90deg,#1E6BFF,#00B7FF)", blue:"#2F7BFF", cyan:"#00B7FF", bg:"#060A18", card:"#0C1430", card2:"#111B3D" },
+  "neon-purple": { primary:"linear-gradient(90deg,#8B5CF6,#EC4899)", blue:"#8B5CF6", cyan:"#EC4899", bg:"#0B061A", card:"#150C30", card2:"#1E1145" },
+  "blood-crimson": { primary:"linear-gradient(90deg,#DC2626,#F97316)", blue:"#DC2626", cyan:"#F97316", bg:"#140505", card:"#240B0B", card2:"#351111" },
+  "golden-emperor": { primary:"linear-gradient(90deg,#EAB308,#F59E0B)", blue:"#EAB308", cyan:"#FFC83D", bg:"#0F0C05", card:"#1F190B", card2:"#2E2511" },
+  "toxic-emerald": { primary:"linear-gradient(90deg,#10B981,#06B6D4)", blue:"#10B981", cyan:"#06B6D4", bg:"#04140D", card:"#0A2418", card2:"#0E3322" },
+  "stealth-obsidian": { primary:"linear-gradient(90deg,#475569,#94A3B8)", blue:"#64748B", cyan:"#C9D3E0", bg:"#07080B", card:"#12141A", card2:"#1A1D26" },
+  "sakura-rose": { primary:"linear-gradient(90deg,#EC4899,#F43F5E)", blue:"#EC4899", cyan:"#F472B6", bg:"#160611", card:"#250B1D", card2:"#341029" },
+  "arctic-frost": { primary:"linear-gradient(90deg,#0EA5E9,#67E8F9)", blue:"#0EA5E9", cyan:"#67E8F9", bg:"#040E1A", card:"#091B30", card2:"#0E2845" },
+  "solar-flare": { primary:"linear-gradient(90deg,#F97316,#FACC15)", blue:"#F97316", cyan:"#FACC15", bg:"#150A04", card:"#261308", card2:"#361B0C" },
+  "electric-indigo": { primary:"linear-gradient(90deg,#6366F1,#22D3EE)", blue:"#6366F1", cyan:"#22D3EE", bg:"#07081C", card:"#101334", card2:"#171C4A" },
+  "venom-lime": { primary:"linear-gradient(90deg,#84CC16,#22C55E)", blue:"#84CC16", cyan:"#4ADE80", bg:"#081404", card:"#11250A", card2:"#18340F" },
+  "ocean-teal": { primary:"linear-gradient(90deg,#14B8A6,#38BDF8)", blue:"#14B8A6", cyan:"#38BDF8", bg:"#041214", card:"#0A2326", card2:"#0F3237" }
+};
+const ALIASES = { "imperial-gold":"golden-emperor", "stealth-gray":"stealth-obsidian", "stealth-grey":"stealth-obsidian", "deep-ocean":"ocean-teal", "custom-color":"custom" };
+
+function hexRgb(hex){
+  let s = String(hex || "").trim();
+  const sh = s.match(/^#?([0-9a-f]{3})$/i);
+  if(sh) s = "#" + sh[1].split("").map(c => c + c).join("");
+  const m = s.match(/^#([0-9a-f]{6})$/i);
+  if(!m) return null;
+  const n = parseInt(m[1], 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+function mixHex(aHex, bHex, w){
+  const a = hexRgb(aHex) || [6,10,24], b = hexRgb(bHex) || [30,107,255];
+  return "#" + [0,1,2].map(i => Math.round(a[i]*(1-w)+b[i]*w).toString(16).padStart(2,"0")).join("");
+}
+function applyTheme(key, customCfg){
+  let k = String(key || "cyber-cyan").trim().toLowerCase().replace(/[\s_]+/g, "-");
+  k = ALIASES[k] || k;
+  let th;
+  if(k === "custom" && customCfg){
+    const p = hexRgb(customCfg.primary || customCfg.primaryColor) ? (customCfg.primary || customCfg.primaryColor) : "#1E6BFF";
+    const c = hexRgb(customCfg.accent || customCfg.accentColor) ? (customCfg.accent || customCfg.accentColor) : "#00B7FF";
+    const bg = hexRgb(customCfg.bg || customCfg.background || customCfg.bgColor) ? (customCfg.bg || customCfg.background || customCfg.bgColor) : "#060A18";
+    th = { primary:`linear-gradient(90deg,${p},${c})`, blue:p, cyan:c, bg, card:mixHex(bg,p,0.12), card2:mixHex(bg,p,0.19) };
+  } else {
+    th = THEMES[k] || THEMES["cyber-cyan"];
+  }
+  const pr = hexRgb(th.blue) || [30,107,255];
+  const r = document.documentElement.style;
+  r.setProperty("--primary", th.primary);
+  r.setProperty("--blue", th.blue);
+  r.setProperty("--cyan", th.cyan);
+  r.setProperty("--bg", th.bg);
+  r.setProperty("--card", th.card);
+  r.setProperty("--card-2", th.card2);
+  r.setProperty("--border", `rgba(${pr[0]},${pr[1]},${pr[2]},.38)`);
+  r.setProperty("--border-soft", `rgba(${pr[0]},${pr[1]},${pr[2]},.18)`);
+  r.setProperty("--glow", `0 0 22px rgba(${pr[0]},${pr[1]},${pr[2]},.34)`);
+  r.setProperty("--bg-glow", `rgba(${pr[0]},${pr[1]},${pr[2]},.22)`);
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", th.bg);
+}
+
+function safeUrl(u){
+  const s = String(u || "").trim();
+  if(/^https?:\/\//i.test(s) || s.startsWith("./")) return s;
+  return DEFAULT_APK_URL;
+}
+function isDirectApkUrl(u){
+  const s = String(u || "").trim();
+  if(!s) return false;
+  if(!(/^https?:\/\//i.test(s) || s.startsWith("./"))) return false;
+  return /\.apk(?:$|[?#])/i.test(s);
+}
+
+function updateUI(up){
+  const qp = new URLSearchParams(location.search);
+  const ver = String((up && up.version) || qp.get("v") || DEFAULT_VER).trim().replace(/^v/i, "");
+  const code = String((up && up.versionCode) || qp.get("code") || DEFAULT_CODE).trim();
+  const size = String((up && up.fileSize) || qp.get("size") || "").trim();
+  const notes = String((up && up.changelog) || "").trim();
+  const dlHref = (up && isDirectApkUrl(up.downloadUrl)) ? safeUrl(up.downloadUrl) : DEFAULT_APK_URL;
+
+  const vb = document.getElementById("apkVerBadge");
+  vb.textContent = ` v${ver} (Code ${code})`;
+  vb.insertAdjacentHTML("afterbegin", '<i class="fa-solid fa-tag"></i>');
+  if(size){
+    const sb = document.getElementById("apkSizeBadge");
+    sb.textContent = " " + size;
+    sb.insertAdjacentHTML("afterbegin", '<i class="fa-solid fa-hard-drive"></i>');
+  }
+  document.getElementById("dlBtnText").textContent = `Download APK (v${ver})`;
+  document.getElementById("stepDlLabel").textContent = `Download APK (v${ver})`;
+  document.getElementById("footerVer").textContent = `Version v${ver} · Code ${code} · Android 7.0+`;
+
+  const btn = document.getElementById("dlApkBtn");
+  btn.href = dlHref;
+  btn.setAttribute("download", `DMS-TOURNAMENT-v${ver}.apk`);
+
+  if(up && up.title){
+    document.getElementById("apkTitle").textContent = `${up.title} — Official Free Fire MAX custom-room tournament app.`;
+  }
+  const nBox = document.getElementById("apkNotesBox");
+  if(notes){
+    document.getElementById("apkNotesText").textContent = notes;
+    nBox.classList.remove("hidden");
+  } else {
+    nBox.classList.add("hidden");
+  }
+}
+
+updateUI(null);
+fetch(DEFAULT_APK_URL, { method: "HEAD" }).then(r => {
+  const len = Number(r.headers.get("Content-Length") || 0);
+  if(len > 0 && !new URLSearchParams(location.search).get("size")){
+    const cur = document.getElementById("apkSizeBadge").textContent.trim();
+    if(cur === DEFAULT_SIZE){
+      document.getElementById("apkSizeBadge").innerHTML = `<i class="fa-solid fa-hard-drive"></i> ${(len / (1024 * 1024)).toFixed(2)} MB`;
+    }
+  }
+}).catch(() => {});
+
+try {
+  firebase.initializeApp({
+    apiKey: "AIzaSyB0SuBtaWeWhJs6-6lpsbDGzLMcNddAC6I",
+    authDomain: "dms-tournament-dfbbc.firebaseapp.com",
+    databaseURL: "https://dms-tournament-dfbbc-default-rtdb.firebaseio.com",
+    projectId: "dms-tournament-dfbbc",
+    storageBucket: "dms-tournament-dfbbc.firebasestorage.app",
+    messagingSenderId: "105978061711",
+    appId: "1:105978061711:web:4a5e637c3973399429a1fa"
+  });
+  firebase.database().ref("config/app").on("value", s => {
+    const val = s.val() || {};
+    if(val.theme || val.userTheme) applyTheme(val.theme || val.userTheme, val.customTheme || val.themeColors || val.customColors);
+    if(val.appUpdate && val.appUpdate.enabled !== false) updateUI(val.appUpdate);
+  });
+} catch(_) {}
+</script>
+</body>
+</html>
