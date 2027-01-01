@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="en">
 <head>
-<title>Download DMS TOURNAMENT – Official Android App</title>
+<title>DMS TOURNAMENT – Official Android App</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#060A18">
 <meta name="author" content="DMS TOURNAMENT">
 <meta name="copyright" content="Copyright © 2026 DMS TOURNAMENT. All rights reserved.">
-<meta name="description" content="Download the official DMS TOURNAMENT Android APK — Compete in Free Fire MAX Solo, Duo, Squad & Clash Squad tournaments and win real cash prizes.">
+<meta name="description" content="Download the official DMS TOURNAMENT Android APK for Free Fire MAX Solo, Duo, Squad and Clash Squad tournaments.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@700;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
@@ -17,116 +17,153 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <style>
 :root{
+  /* Semantic surfaces & colors */
   --bg:#060A18;
-  --card:#0C1430;
-  --card-2:#111B3D;
+  --surface:#0C1430;
+  --surface-raised:#111B3D;
+  --surface-inset:rgba(6,10,24,.55);
+  --card:var(--surface);
+  --card-2:var(--surface-raised);
   --border:rgba(56,130,255,.35);
-  --border-soft:rgba(56,130,255,.16);
-  --glow:0 0 24px rgba(30,110,255,.28);
-  --bg-glow:rgba(30,107,255,.22);
-  --primary:linear-gradient(90deg,#1E6BFF,#00B7FF);
+  --border-soft:rgba(148,163,196,.16);
+  --border-strong:rgba(56,130,255,.55);
+  --glow:0 8px 24px rgba(30,107,255,.26);
+  --bg-glow:rgba(30,107,255,.18);
+  --brand:#1E6BFF;
+  --brand-end:#0077CC;
+  --primary:linear-gradient(90deg,var(--brand),var(--brand-end));
   --blue:#2F7BFF;
-  --cyan:#00B7FF;
+  --cyan:#38BDF8;
+  --focus:#38BDF8;
   --success:#22C55E;
+  --success-text:#86EFAC;
+  --success-soft:rgba(34,197,94,.14);
+  --warning:#F59E0B;
+  --warning-soft:rgba(245,158,11,.14);
+  --danger:#EF4444;
   --gold:#FFC83D;
-  --text:#FFFFFF;
-  --muted:#8A97B8;
+  --gold-soft:rgba(255,200,61,.12);
+  --text-primary:#FFFFFF;
+  --text-secondary:#C7D2E8;
+  --text-muted:#94A3C4;
+  --text:var(--text-primary);
+  --muted:var(--text-muted);
+
+  /* Spacing scale */
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;--sp-8:32px;
+
+  /* Radius scale */
+  --r-xs:6px;--r-sm:10px;--r-md:12px;--r-lg:16px;--r-xl:20px;--r-pill:999px;
+
+  /* Typography */
   --f-logo:'Orbitron',sans-serif;
   --f-head:'Rajdhani',sans-serif;
-  --f-body:'Inter',system-ui,sans-serif;
+  --f-body:'Inter',system-ui,-apple-system,sans-serif;
+  --dur:160ms;--ease:cubic-bezier(.4,0,.2,1);
 }
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
 body{
-  min-height:100vh;
   background:
-    radial-gradient(ellipse at 20% 10%,var(--bg-glow),transparent 45%),
-    radial-gradient(ellipse at 85% 20%,var(--bg-glow),transparent 45%),
+    radial-gradient(ellipse at 50% 0%,var(--bg-glow),transparent 52%),
     var(--bg);
-  color:var(--text);
-  font:400 15px/1.5 var(--f-body);
+  color:var(--text-primary);
+  font:400 15px/1.55 var(--f-body);
   display:flex;
   flex-direction:column;
   align-items:center;
-  padding:28px 16px 36px;
+  padding:max(var(--sp-6),env(safe-area-inset-top)) max(var(--sp-4),env(safe-area-inset-right)) max(var(--sp-8),env(safe-area-inset-bottom)) max(var(--sp-4),env(safe-area-inset-left));
+  -webkit-font-smoothing:antialiased;
 }
-.wrap{width:100%;max-width:520px;display:flex;flex-direction:column;gap:16px}
+.wrap{width:100%;max-width:480px;display:flex;flex-direction:column;gap:var(--sp-6)}
 .hero{
-  background:linear-gradient(180deg,var(--card-2),var(--card));
-  border:1.5px solid var(--border);
-  border-radius:22px;
-  padding:26px 20px 22px;
-  text-align:center;
+  background:linear-gradient(180deg,var(--surface-raised),var(--surface));
+  border:1px solid var(--border);
+  border-radius:var(--r-xl);
+  padding:var(--sp-6) var(--sp-5) var(--sp-5);
   box-shadow:var(--glow);
-  position:relative;
-  overflow:hidden;
 }
-.logo{display:flex;flex-direction:column;align-items:center;line-height:1;margin-bottom:12px}
-.logo svg{width:48px;height:32px;filter:drop-shadow(0 0 10px rgba(255,200,61,.55))}
-.logo .l1{font-family:var(--f-logo);font-weight:900;font-size:38px;letter-spacing:2px;color:#fff;text-shadow:0 0 24px rgba(47,123,255,.4)}
-.logo .l2{font-family:var(--f-head);font-weight:800;font-size:15px;letter-spacing:6px;color:var(--gold);margin-top:3px}
-.logo .l3{font-family:var(--f-head);font-size:11px;letter-spacing:3px;color:var(--gold);margin-top:6px}
-.badges{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.logo{display:flex;flex-direction:column;align-items:center;line-height:1;margin-bottom:var(--sp-4);text-align:center}
+.logo svg{width:46px;height:30px;filter:drop-shadow(0 0 8px rgba(255,200,61,.45))}
+.logo .l1{font-family:var(--f-logo);font-weight:900;font-size:36px;letter-spacing:2px;color:var(--text-primary)}
+.logo .l2{font-family:var(--f-head);font-weight:700;font-size:14px;letter-spacing:6px;color:var(--gold);margin-top:2px}
+.logo .l3{font-family:var(--f-head);font-size:11px;letter-spacing:3px;color:var(--text-muted);margin-top:var(--sp-2)}
+.badges{display:flex;justify-content:center;gap:var(--sp-2);flex-wrap:wrap;margin-bottom:var(--sp-4)}
 .chip{
-  display:inline-flex;align-items:center;gap:5px;
-  padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:600;
-  background:rgba(47,123,255,.15);border:1px solid var(--border);color:#cfe0ff;
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 10px;border-radius:var(--r-pill);font-size:12px;font-weight:600;
+  background:rgba(47,123,255,.14);border:1px solid var(--border-soft);color:var(--text-secondary);
 }
-.chip.gold{background:rgba(255,200,61,.14);border-color:rgba(255,200,61,.4);color:var(--gold)}
-.chip.green{background:rgba(34,197,94,.15);border-color:rgba(34,197,94,.4);color:#86efac}
-.sub{color:#c3cde6;font-size:13.5px;max-width:400px;margin:0 auto 16px}
+.chip.gold{background:var(--gold-soft);border-color:rgba(255,200,61,.35);color:var(--gold)}
+.chip.green{background:var(--success-soft);border-color:rgba(34,197,94,.38);color:var(--success-text)}
+.sub{color:var(--text-secondary);font-size:14px;line-height:1.55;text-align:start;margin-bottom:var(--sp-4)}
 .notes{
-  text-align:left;background:rgba(6,10,24,.45);border:1px solid var(--border-soft);
-  border-radius:12px;padding:11px 13px;margin:0 auto 16px;font-size:12.5px;
-  color:#d6e0f5;white-space:pre-wrap;line-height:1.5;max-height:170px;overflow-y:auto;
+  text-align:start;background:var(--surface-inset);border:1px solid var(--border-soft);
+  border-radius:var(--r-md);padding:var(--sp-3);margin-bottom:var(--sp-4);font-size:13px;
+  color:var(--text-secondary);white-space:pre-wrap;line-height:1.5;max-height:180px;overflow-y:auto;
 }
-.notes b{display:block;color:#fff;margin-bottom:4px;font-size:12.5px}
+.notes b{display:block;color:var(--text-primary);margin-bottom:var(--sp-1);font-size:13px}
 .btn{
-  display:flex;align-items:center;justify-content:center;gap:9px;
-  width:100%;height:48px;border-radius:14px;font-weight:700;font-size:15px;
-  text-decoration:none;transition:transform .12s ease,filter .2s;
+  display:flex;align-items:center;justify-content:center;gap:var(--sp-2);
+  width:100%;min-height:48px;padding:0 var(--sp-4);border-radius:var(--r-md);font-weight:700;font-size:15px;
+  text-decoration:none;transition:transform var(--dur) var(--ease),filter var(--dur) var(--ease),opacity var(--dur) var(--ease);
 }
 .btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .btn-primary{
-  background:var(--primary);color:#fff;
+  background:var(--primary);color:#FFFFFF;
   box-shadow:var(--glow);
 }
-.btn-primary:hover{filter:brightness(1.08)}
-.card{
-  background:linear-gradient(180deg,var(--card-2),var(--card));
-  border:1px solid var(--border-soft);
-  border-radius:18px;
-  padding:16px 18px;
+.btn-primary:hover{filter:brightness(1.06)}
+
+/* Flat sections separated by hairline dividers */
+.section{padding:0 var(--sp-1)}
+.section + .section{padding-top:var(--sp-6);border-top:1px solid var(--border-soft)}
+.section h2{
+  font-family:var(--f-head);font-size:19px;font-weight:700;letter-spacing:.2px;
+  margin-bottom:var(--sp-3);color:var(--text-primary);text-align:start;
 }
-.card h2{font-family:var(--f-head);font-size:18px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
-.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.feat-list{display:flex;flex-direction:column}
 .feat-item{
-  background:rgba(6,10,24,.35);border:1px solid var(--border-soft);border-radius:12px;
-  padding:11px;display:flex;align-items:flex-start;gap:10px;
+  display:flex;align-items:center;gap:var(--sp-3);
+  padding:var(--sp-3) 0;border-bottom:1px solid var(--border-soft);text-align:start;
 }
+.feat-item:last-child{border-bottom:0;padding-bottom:0}
+.feat-item:first-child{padding-top:0}
 .feat-ic{
-  width:32px;height:32px;border-radius:9px;display:grid;place-items:center;flex:none;font-size:14px;
+  width:36px;height:36px;border-radius:var(--r-sm);display:grid;place-items:center;flex:none;font-size:15px;
+  background:rgba(47,123,255,.14);color:var(--cyan);
 }
-.feat-t{font-weight:700;font-size:12.5px;color:#fff;line-height:1.25}
-.feat-d{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.35}
-.steps{display:flex;flex-direction:column;gap:9px}
-.step{display:flex;align-items:center;gap:11px;font-size:13px;color:#cfd8f0}
+.feat-ic.success{background:var(--success-soft);color:var(--success-text)}
+.feat-ic.warn{background:var(--warning-soft);color:var(--warning)}
+.feat-ic.gold{background:var(--gold-soft);color:var(--gold)}
+.feat-t{font-weight:600;font-size:14px;color:var(--text-primary);line-height:1.3}
+.feat-d{font-size:13px;color:var(--text-muted);margin-top:2px;line-height:1.4}
+.steps{display:flex;flex-direction:column;gap:var(--sp-3)}
+.step{display:flex;align-items:flex-start;gap:var(--sp-3);font-size:14px;color:var(--text-secondary);line-height:1.5;text-align:start}
 .step b.n{
-  width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex:none;
-  background:rgba(0,183,255,.16);color:var(--cyan);font-size:12px;font-weight:800;
+  width:28px;height:28px;border-radius:var(--r-xs);display:grid;place-items:center;flex:none;
+  background:rgba(56,189,248,.14);color:var(--cyan);font-size:13px;font-weight:700;margin-top:1px;
 }
-.footer{text-align:center;color:var(--muted);font-size:11.5px;margin-top:4px;line-height:1.6}
+.footer{
+  text-align:start;color:var(--text-muted);font-size:12px;
+  padding-top:var(--sp-5);border-top:1px solid var(--border-soft);line-height:1.6;
+}
 .hidden{display:none!important}
-@media(max-width:440px){
-  .feat-grid{grid-template-columns:1fr}
-  .logo .l1{font-size:32px}
+@media(max-width:360px){
+  .hero{padding:var(--sp-5) var(--sp-4)}
+  .logo .l1{font-size:30px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 </style>
 </head>
 <body>
   <main class="wrap">
-    <section class="hero">
+    <section class="hero" aria-label="Download app">
       <div class="logo">
-        <svg viewBox="0 0 64 40" fill="none" aria-label="crown">
+        <svg viewBox="0 0 64 40" fill="none" aria-hidden="true">
           <path d="M6 34 L2 8 L18 20 L32 2 L46 20 L62 8 L58 34 Z" fill="url(#cg)" stroke="#FFE08A" stroke-width="1.5" stroke-linejoin="round"/>
           <rect x="6" y="34" width="52" height="5" rx="2" fill="#E0A21B"/>
           <circle cx="32" cy="22" r="3.2" fill="#fff" opacity=".9"/>
@@ -138,48 +175,48 @@ body{
       </div>
 
       <div class="badges">
-        <span class="chip green"><i class="fa-brands fa-android"></i> Android APK</span>
-        <span class="chip gold" id="apkVerBadge"><i class="fa-solid fa-tag"></i> v1.2.0 (Code 111)</span>
-        <span class="chip" id="apkSizeBadge"><i class="fa-solid fa-hard-drive"></i> 1.31 MB</span>
+        <span class="chip green"><i class="fa-brands fa-android" aria-hidden="true"></i> Android APK</span>
+        <span class="chip gold" id="apkVerBadge"><i class="fa-solid fa-tag" aria-hidden="true"></i> v1.2.0 (Code 111)</span>
+        <span class="chip" id="apkSizeBadge"><i class="fa-solid fa-hard-drive" aria-hidden="true"></i> 5.11 MB</span>
       </div>
 
-      <p class="sub" id="apkTitle">Official Free Fire MAX custom-room tournament app. Join Solo, Duo, Squad &amp; Clash Squad matches, track live slots, and win real cash prizes.</p>
+      <p class="sub" id="apkTitle">Join Free Fire MAX custom-room tournaments in Solo, Duo, Squad and Clash Squad modes, track live slots, and win prizes.</p>
 
-      <div class="notes hidden" id="apkNotesBox"><b>What's New:</b><span id="apkNotesText"></span></div>
+      <div class="notes hidden" id="apkNotesBox"><b>What's new</b><span id="apkNotesText"></span></div>
 
       <a class="btn btn-primary" id="dlApkBtn" href="./DMS%20TOURNAMENT.apk" download="DMS-TOURNAMENT-v1.2.0.apk">
-        <i class="fa-solid fa-download"></i> <span id="dlBtnText">Download APK (v1.2.0)</span>
+        <i class="fa-solid fa-download" aria-hidden="true"></i> <span id="dlBtnText">Download APK (v1.2.0)</span>
       </a>
     </section>
 
-    <section class="card">
-      <h2><i class="fa-solid fa-bolt" style="color:var(--cyan)"></i> Key Features</h2>
-      <div class="feat-grid">
+    <section class="section">
+      <h2>Features</h2>
+      <div class="feat-list">
         <div class="feat-item">
-          <div class="feat-ic" style="background:rgba(47,123,255,.18);color:var(--cyan)"><i class="fa-solid fa-trophy"></i></div>
-          <div><div class="feat-t">Daily Tournaments</div><div class="feat-d">Solo, Duo, Squad &amp; Clash Squad rooms.</div></div>
+          <div class="feat-ic" aria-hidden="true"><i class="fa-solid fa-trophy"></i></div>
+          <div><div class="feat-t">Daily tournaments</div><div class="feat-d">Solo, Duo, Squad and Clash Squad rooms.</div></div>
         </div>
         <div class="feat-item">
-          <div class="feat-ic" style="background:rgba(34,197,94,.18);color:var(--success)"><i class="fa-solid fa-wallet"></i></div>
-          <div><div class="feat-t">UPI &amp; Redeem</div><div class="feat-d">Fast deposits, withdrawals &amp; Google Play codes.</div></div>
+          <div class="feat-ic success" aria-hidden="true"><i class="fa-solid fa-wallet"></i></div>
+          <div><div class="feat-t">UPI and redeem codes</div><div class="feat-d">Deposits, withdrawals and Google Play redeem requests.</div></div>
         </div>
         <div class="feat-item">
-          <div class="feat-ic" style="background:rgba(249,115,22,.18);color:#F97316"><i class="fa-solid fa-fire"></i></div>
-          <div><div class="feat-t">Daily Streak Rewards</div><div class="feat-d">Check in daily to claim streak bonuses.</div></div>
+          <div class="feat-ic warn" aria-hidden="true"><i class="fa-solid fa-fire"></i></div>
+          <div><div class="feat-t">Daily check-in</div><div class="feat-d">Claim streak bonuses each day you return.</div></div>
         </div>
         <div class="feat-item">
-          <div class="feat-ic" style="background:rgba(255,200,61,.18);color:var(--gold)"><i class="fa-solid fa-gift"></i></div>
-          <div><div class="feat-t">Refer &amp; Earn</div><div class="feat-d">Invite friends &amp; earn bonus rewards.</div></div>
+          <div class="feat-ic gold" aria-hidden="true"><i class="fa-solid fa-gift"></i></div>
+          <div><div class="feat-t">Refer and earn</div><div class="feat-d">Invite friends and earn play bonus rewards.</div></div>
         </div>
       </div>
     </section>
 
-    <section class="card">
-      <h2><i class="fa-solid fa-mobile-screen-button" style="color:var(--gold)"></i> How to Install APK</h2>
+    <section class="section">
+      <h2>How to install</h2>
       <div class="steps">
         <div class="step"><b class="n">1</b><span>Tap <b id="stepDlLabel">Download APK (v1.2.0)</b> above to save the installer.</span></div>
-        <div class="step"><b class="n">2</b><span>Open the downloaded file and allow <b>Install from Unknown Sources</b> if prompted.</span></div>
-        <div class="step"><b class="n">3</b><span>Tap <b>Install</b>, open DMS TOURNAMENT, and sign in to join matches.</span></div>
+        <div class="step"><b class="n">2</b><span>Open the file and allow <b>Install from unknown sources</b> when prompted.</span></div>
+        <div class="step"><b class="n">3</b><span>Tap <b>Install</b>, open the app, and sign in to join matches.</span></div>
       </div>
     </section>
 
@@ -193,21 +230,21 @@ body{
 const DEFAULT_APK_URL = "./DMS%20TOURNAMENT.apk";
 const DEFAULT_VER = "1.2.0";
 const DEFAULT_CODE = "111";
-const DEFAULT_SIZE = "1.31 MB";
+const DEFAULT_SIZE = "5.11 MB";
 
 const THEMES = {
-  "cyber-cyan": { primary:"linear-gradient(90deg,#1E6BFF,#00B7FF)", blue:"#2F7BFF", cyan:"#00B7FF", bg:"#060A18", card:"#0C1430", card2:"#111B3D" },
-  "neon-purple": { primary:"linear-gradient(90deg,#8B5CF6,#EC4899)", blue:"#8B5CF6", cyan:"#EC4899", bg:"#0B061A", card:"#150C30", card2:"#1E1145" },
-  "blood-crimson": { primary:"linear-gradient(90deg,#DC2626,#F97316)", blue:"#DC2626", cyan:"#F97316", bg:"#140505", card:"#240B0B", card2:"#351111" },
-  "golden-emperor": { primary:"linear-gradient(90deg,#EAB308,#F59E0B)", blue:"#EAB308", cyan:"#FFC83D", bg:"#0F0C05", card:"#1F190B", card2:"#2E2511" },
-  "toxic-emerald": { primary:"linear-gradient(90deg,#10B981,#06B6D4)", blue:"#10B981", cyan:"#06B6D4", bg:"#04140D", card:"#0A2418", card2:"#0E3322" },
-  "stealth-obsidian": { primary:"linear-gradient(90deg,#475569,#94A3B8)", blue:"#64748B", cyan:"#C9D3E0", bg:"#07080B", card:"#12141A", card2:"#1A1D26" },
-  "sakura-rose": { primary:"linear-gradient(90deg,#EC4899,#F43F5E)", blue:"#EC4899", cyan:"#F472B6", bg:"#160611", card:"#250B1D", card2:"#341029" },
-  "arctic-frost": { primary:"linear-gradient(90deg,#0EA5E9,#67E8F9)", blue:"#0EA5E9", cyan:"#67E8F9", bg:"#040E1A", card:"#091B30", card2:"#0E2845" },
-  "solar-flare": { primary:"linear-gradient(90deg,#F97316,#FACC15)", blue:"#F97316", cyan:"#FACC15", bg:"#150A04", card:"#261308", card2:"#361B0C" },
-  "electric-indigo": { primary:"linear-gradient(90deg,#6366F1,#22D3EE)", blue:"#6366F1", cyan:"#22D3EE", bg:"#07081C", card:"#101334", card2:"#171C4A" },
-  "venom-lime": { primary:"linear-gradient(90deg,#84CC16,#22C55E)", blue:"#84CC16", cyan:"#4ADE80", bg:"#081404", card:"#11250A", card2:"#18340F" },
-  "ocean-teal": { primary:"linear-gradient(90deg,#14B8A6,#38BDF8)", blue:"#14B8A6", cyan:"#38BDF8", bg:"#041214", card:"#0A2326", card2:"#0F3237" }
+  "cyber-cyan": { primary:"linear-gradient(90deg,#1E6BFF,#0077CC)", blue:"#2F7BFF", brand:"#1E6BFF", brandEnd:"#0077CC", cyan:"#38BDF8", bg:"#060A18", card:"#0C1430", card2:"#111B3D" },
+  "neon-purple": { primary:"linear-gradient(90deg,#7C3AED,#BE185D)", blue:"#8B5CF6", brand:"#7C3AED", brandEnd:"#BE185D", cyan:"#F472B6", bg:"#0B061A", card:"#150C30", card2:"#1E1145" },
+  "blood-crimson": { primary:"linear-gradient(90deg,#DC2626,#C2410C)", blue:"#DC2626", brand:"#DC2626", brandEnd:"#C2410C", cyan:"#FB923C", bg:"#140505", card:"#240B0B", card2:"#351111" },
+  "golden-emperor": { primary:"linear-gradient(90deg,#B45309,#A16207)", blue:"#EAB308", brand:"#B45309", brandEnd:"#A16207", cyan:"#FFC83D", bg:"#0F0C05", card:"#1F190B", card2:"#2E2511" },
+  "toxic-emerald": { primary:"linear-gradient(90deg,#047857,#0E7490)", blue:"#10B981", brand:"#047857", brandEnd:"#0E7490", cyan:"#22D3EE", bg:"#04140D", card:"#0A2418", card2:"#0E3322" },
+  "stealth-obsidian": { primary:"linear-gradient(90deg,#475569,#334155)", blue:"#64748B", brand:"#475569", brandEnd:"#334155", cyan:"#C9D3E0", bg:"#07080B", card:"#12141A", card2:"#1A1D26" },
+  "sakura-rose": { primary:"linear-gradient(90deg,#BE185D,#BE123C)", blue:"#EC4899", brand:"#BE185D", brandEnd:"#BE123C", cyan:"#F472B6", bg:"#160611", card:"#250B1D", card2:"#341029" },
+  "arctic-frost": { primary:"linear-gradient(90deg,#0369A1,#0E7490)", blue:"#0EA5E9", brand:"#0369A1", brandEnd:"#0E7490", cyan:"#67E8F9", bg:"#040E1A", card:"#091B30", card2:"#0E2845" },
+  "solar-flare": { primary:"linear-gradient(90deg,#C2410C,#B45309)", blue:"#F97316", brand:"#C2410C", brandEnd:"#B45309", cyan:"#FACC15", bg:"#150A04", card:"#261308", card2:"#361B0C" },
+  "electric-indigo": { primary:"linear-gradient(90deg,#4F46E5,#0E7490)", blue:"#6366F1", brand:"#4F46E5", brandEnd:"#0E7490", cyan:"#22D3EE", bg:"#07081C", card:"#101334", card2:"#171C4A" },
+  "venom-lime": { primary:"linear-gradient(90deg,#3F6212,#15803D)", blue:"#84CC16", brand:"#3F6212", brandEnd:"#15803D", cyan:"#4ADE80", bg:"#081404", card:"#11250A", card2:"#18340F" },
+  "ocean-teal": { primary:"linear-gradient(90deg,#0F766E,#0369A1)", blue:"#14B8A6", brand:"#0F766E", brandEnd:"#0369A1", cyan:"#38BDF8", bg:"#041214", card:"#0A2326", card2:"#0F3237" }
 };
 const ALIASES = { "imperial-gold":"golden-emperor", "stealth-gray":"stealth-obsidian", "stealth-grey":"stealth-obsidian", "deep-ocean":"ocean-teal", "custom-color":"custom" };
 
@@ -230,24 +267,28 @@ function applyTheme(key, customCfg){
   let th;
   if(k === "custom" && customCfg){
     const p = hexRgb(customCfg.primary || customCfg.primaryColor) ? (customCfg.primary || customCfg.primaryColor) : "#1E6BFF";
-    const c = hexRgb(customCfg.accent || customCfg.accentColor) ? (customCfg.accent || customCfg.accentColor) : "#00B7FF";
+    const c = hexRgb(customCfg.accent || customCfg.accentColor) ? (customCfg.accent || customCfg.accentColor) : "#0077CC";
     const bg = hexRgb(customCfg.bg || customCfg.background || customCfg.bgColor) ? (customCfg.bg || customCfg.background || customCfg.bgColor) : "#060A18";
-    th = { primary:`linear-gradient(90deg,${p},${c})`, blue:p, cyan:c, bg, card:mixHex(bg,p,0.12), card2:mixHex(bg,p,0.19) };
+    th = { primary:`linear-gradient(90deg,${p},${c})`, blue:p, brand:p, brandEnd:c, cyan:c, bg, card:mixHex(bg,p,0.12), card2:mixHex(bg,p,0.19) };
   } else {
     th = THEMES[k] || THEMES["cyber-cyan"];
   }
   const pr = hexRgb(th.blue) || [30,107,255];
   const r = document.documentElement.style;
   r.setProperty("--primary", th.primary);
+  r.setProperty("--brand", th.brand || th.blue);
+  r.setProperty("--brand-end", th.brandEnd || th.cyan);
   r.setProperty("--blue", th.blue);
   r.setProperty("--cyan", th.cyan);
+  r.setProperty("--focus", th.cyan);
   r.setProperty("--bg", th.bg);
+  r.setProperty("--surface", th.card);
+  r.setProperty("--surface-raised", th.card2);
   r.setProperty("--card", th.card);
   r.setProperty("--card-2", th.card2);
-  r.setProperty("--border", `rgba(${pr[0]},${pr[1]},${pr[2]},.38)`);
-  r.setProperty("--border-soft", `rgba(${pr[0]},${pr[1]},${pr[2]},.18)`);
-  r.setProperty("--glow", `0 0 22px rgba(${pr[0]},${pr[1]},${pr[2]},.34)`);
-  r.setProperty("--bg-glow", `rgba(${pr[0]},${pr[1]},${pr[2]},.22)`);
+  r.setProperty("--border", `rgba(${pr[0]},${pr[1]},${pr[2]},.36)`);
+  r.setProperty("--glow", `0 8px 24px rgba(${pr[0]},${pr[1]},${pr[2]},.26)`);
+  r.setProperty("--bg-glow", `rgba(${pr[0]},${pr[1]},${pr[2]},.18)`);
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", th.bg);
 }
 
@@ -273,11 +314,11 @@ function updateUI(up){
 
   const vb = document.getElementById("apkVerBadge");
   vb.textContent = ` v${ver} (Code ${code})`;
-  vb.insertAdjacentHTML("afterbegin", '<i class="fa-solid fa-tag"></i>');
+  vb.insertAdjacentHTML("afterbegin", '<i class="fa-solid fa-tag" aria-hidden="true"></i>');
   if(size){
     const sb = document.getElementById("apkSizeBadge");
     sb.textContent = " " + size;
-    sb.insertAdjacentHTML("afterbegin", '<i class="fa-solid fa-hard-drive"></i>');
+    sb.insertAdjacentHTML("afterbegin", '<i class="fa-solid fa-hard-drive" aria-hidden="true"></i>');
   }
   document.getElementById("dlBtnText").textContent = `Download APK (v${ver})`;
   document.getElementById("stepDlLabel").textContent = `Download APK (v${ver})`;
@@ -288,7 +329,7 @@ function updateUI(up){
   btn.setAttribute("download", `DMS-TOURNAMENT-v${ver}.apk`);
 
   if(up && up.title){
-    document.getElementById("apkTitle").textContent = `${up.title} — Official Free Fire MAX custom-room tournament app.`;
+    document.getElementById("apkTitle").textContent = `${up.title} — Join Free Fire MAX custom-room tournaments.`;
   }
   const nBox = document.getElementById("apkNotesBox");
   if(notes){
@@ -305,7 +346,7 @@ fetch(DEFAULT_APK_URL, { method: "HEAD" }).then(r => {
   if(len > 0 && !new URLSearchParams(location.search).get("size")){
     const cur = document.getElementById("apkSizeBadge").textContent.trim();
     if(cur === DEFAULT_SIZE){
-      document.getElementById("apkSizeBadge").innerHTML = `<i class="fa-solid fa-hard-drive"></i> ${(len / (1024 * 1024)).toFixed(2)} MB`;
+      document.getElementById("apkSizeBadge").innerHTML = `<i class="fa-solid fa-hard-drive" aria-hidden="true"></i> ${(len / (1024 * 1024)).toFixed(2)} MB`;
     }
   }
 }).catch(() => {});
